@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>where2meet-kr | 공간 조율 – 한국 행정경계 실데이터</title>
+  <meta name="description" content="한국 지도에서 만남 가능한 구역을 선택해 팀원들과 겹치는 지역을 찾아주는 무료 웹앱 (시/도·시/군/구·읍/면/동)" />
+  <link rel="canonical" href="https://example.com/" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="where2meet-kr" />
+  <meta property="og:description" content="대한민국 행정경계(시/도·시/군/구·읍/면/동) 실데이터를 원클릭 로딩" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "where2meet-kr",
+    "url": "https://example.com/",
+    "applicationCategory": "MappingApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "description": "공간 조율: 시/도·시/군/구·읍/면/동 단위로 가능한 구역을 골라 겹치는 지역을 보여줍니다."
+  }
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>where2meet-kr</h1>
+    <nav><a href="/about.html">소개</a></nav>
+  </header>
+  <div class="controls">
+    <button id="newRoomBtn">'방' 만들기</button>
+    <input id="roomIdInput" placeholder="Room ID" />
+    <button id="joinRoomBtn">입장</button>
+    <input id="userIdInput" placeholder="나의 이름 또는 ID" />
+  </div>
+  <main>
+    <div id="map"></div>
+    <aside>
+      <section>
+        <h2>레이어</h2>
+        <label><input type="checkbox" id="layerSido" checked /> 시/도</label>
+        <label><input type="checkbox" id="layerSigungu" /> 시/군/구</label>
+        <label><input type="checkbox" id="layerEmd" /> 읍/면/동</label>
+        <p class="hint">처음엔 가벼운 '시/도'만 로드합니다. 필요할 때 아래 레벨을 켜세요.</p>
+      </section>
+      <section>
+        <h2>선택 목록</h2>
+        <ul id="selectionList"></ul>
+        <button id="saveBtn">서버에 저장</button>
+      </section>
+      <section>
+        <h2>집계</h2>
+        <button id="aggregateBtn">집계 불러오기</button>
+        <ol id="rankedList"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="bottom">
+    <p>© where2meet-kr · 데이터 출처는 '소개' 페이지 참고</p>
+  </footer>
+
+  <script>
+    window.__DATA_URLS__ = {
+      SIDO: "https://code.highcharts.com/mapdata/countries/kr/kr-all.geo.json",
+      SIGUNGU: "https://raw.githubusercontent.com/southkorea/southkorea-maps/master/kostat/2013/geojson/skorea-municipalities-2013-geo.json",
+      EMD: "https://raw.githubusercontent.com/vuski/admdongkor/master/ver20250401/geojson/HangJeongDong_ver20250401.geojson"
+    };
+  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/main.js"></script>
+</body>
+</html>
